@@ -1,0 +1,93 @@
+{
+  "name": "roblox-desktop-pet",
+  "version": "0.7.0",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "description": "A transparent Windows desktop companion for Roblox avatars",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "npm run build && electron .",
+    "test": "node --test test/*.test.cjs",
+    "smoke": "npm run build && electron . --smoke-test",
+    "test:avatars": "npm run build && electron . --avatar-smoke",
+    "test:shutdown": "npm run build && electron . --shutdown-check",
+    "test:signed-in": "npm run build && electron . --verify-signed-in",
+    "test:features": "npm run build && electron . --verify-features --hidden-test",
+    "test:interactions": "npm run build && electron . --verify-interactions --hidden-test",
+    "test:idle": "npm run build && electron . --verify-idle --hidden-test",
+    "test:nametags": "npm run build && electron . --verify-nametags --hidden-test",
+    "test:performance": "npm run build && electron . --verify-performance --hidden-test",
+    "test:motion": "npm run build && electron . --verify-motion",
+    "dist": "npm run build && electron-builder --win nsis --publish never",
+    "dist:dir": "npm run build && electron-builder --win dir --publish never",
+    "test:ui": "npm run build && electron . --verify-ui --hidden-test"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "roavatar-renderer": "^1.10.4",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.27.0"
+  },
+  "build": {
+    "appId": "local.robloxdesktoppet",
+    "productName": "Block Buddy",
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "lib/**",
+      "ui/**",
+      "src/**",
+      "build.cjs",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "README.md",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "ui/app.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Block-Buddy-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "twisty-nado",
+        "repo": "block-buddy",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "author": {
+    "name": "Twisty-Nado"
+  },
+  "homepage": "https://github.com/twisty-nado/block-buddy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/twisty-nado/block-buddy.git"
+  }
+}

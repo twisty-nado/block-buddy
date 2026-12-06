@@ -1,0 +1,11 @@
+* text=auto
+*.cjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.ttf binary
+*.ico binary
+*.png binary
+*.mesh binary
+*.rbxm binary
